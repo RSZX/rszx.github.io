@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <link rel="icon" type="image/svg+xml" href="/triquinete-favicon.svg">
+  <link rel="apple-touch-icon" href="/triquinete-header-logo.png">
+  <meta name="description" content="RoadFlow is a cozy road-building and traffic game by Triquinete. Draw roads, watch traffic and redesign small diorama maps. Coming soon.">
+  <title>RoadFlow | Triquinete</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b0d;
+      --surface: #101418;
+      --text: #f3f6f8;
+      --text-soft: #a4adb5;
+      --text-faint: #707a83;
+      --line: rgba(255,255,255,.10);
+      --line-strong: rgba(255,255,255,.17);
+      --accent: #ff6a1a;
+      --accent-bright: #ff8b45;
+      --accent-soft: rgba(255,106,26,.10);
+      --max-width: 1180px;
+      --article-width: 780px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(
+          circle at 85% 5%,
+          rgba(255,106,26,.075),
+          transparent 32rem
+        ),
+        linear-gradient(180deg,#0b0e11,#07090b);
+      font-family:
+        Inter, "SF Pro Text", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom,black,transparent 75%);
+    }
+
+    a {
+      color: var(--accent-bright);
+      text-decoration: none;
+      text-underline-offset: 4px;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 2px;
+    }
+
+    .shell {
+      width: min(calc(100% - 40px),var(--max-width));
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-logo {
+      display: block;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 36px;
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Frame the symbol inside the source image's transparent margins. */
+      transform: scale(1.9);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-label, .mono {
+      font-family: "SFMono-Regular",Consolas,monospace;
+      font-size: .73rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .nav-label { color: var(--text-faint); }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-soft);
+      font-size: .85rem;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .back-link:hover {
+      color: var(--accent-bright);
+      text-decoration: none;
+    }
+
+    main {
+      position: relative;
+      padding-top: 72px;
+      padding-bottom: 110px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      color: var(--accent-bright);
+      font-family: "SFMono-Regular",Consolas,monospace;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(255,106,26,.45);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 920px;
+      font-size: clamp(3rem,7vw,6.4rem);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 850;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 8px;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .hero-intro {
+      max-width: 720px;
+      margin: 32px 0 0;
+      color: var(--text-soft);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .hero-intro strong { color: var(--text); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 42px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer-logo {
+      display: block;
+      flex: 0 0 64px;
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: clamp(1.8rem,4vw,3.3rem);
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: -.055em;
+    }
+
+    .footer-meta {
+      color: var(--text-faint);
+      font-family: "SFMono-Regular",Consolas,monospace;
+      font-size: .68rem;
+      line-height: 1.9;
+      text-align: right;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+    .pill { display: inline-flex; padding: 6px 12px; border: 1px solid rgba(255,106,26,.38); border-radius: 999px; color: var(--accent-bright); background: var(--accent-soft); font-family: "SFMono-Regular",Consolas,monospace; font-size: .875rem; font-weight: 700; white-space: nowrap; }
+    .feel { max-width: 720px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .feel h2 { margin: 0 0 16px; font-size: clamp(1.4rem,2.7vw,1.85rem); line-height: 1.25; letter-spacing: -.035em; }
+    .feel p { margin: 0 0 16px; color: var(--text-soft); font-size: 1rem; }
+    .back-link { min-height: 44px; font-size: 1rem; }
+    .footer-meta { font-size: .875rem; }
+    .nav-label { font-size: .875rem; }
+    @media (max-width: 560px) {
+      .shell { width: min(calc(100% - 28px),var(--max-width)); }
+      .nav { min-height: 72px; gap: 12px; }
+      .nav-label { display: none; }
+      main { padding-top: 49px; padding-bottom: 70px; }
+      h1 { font-size: clamp(2.65rem,12vw,4.3rem); }
+      .title-row { gap: 16px; }
+      .hero-intro { font-size: 1rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
+      .footer-meta { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="Triquinete homepage">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="/triquinete-header-logo.png" width="10667" height="6000" alt="">
+        </span>
+        <span>Triquinete</span>
+      </a>
+
+      <nav class="nav-right" aria-label="Main navigation">
+        <span class="nav-label">Games / RoadFlow</span>
+        <a href="/" class="back-link">Home
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="eyebrow">Road-building &amp; traffic game</div>
+    <div class="title-row">
+      <h1>RoadFlow</h1>
+      <span class="pill">Coming soon</span>
+    </div>
+    <p class="hero-intro">
+      A cozy road-building and traffic game. Draw roads on small diorama maps,
+      watch the traffic flow, find the jams and redesign.
+    </p>
+    <section class="feel" aria-labelledby="feel-title">
+      <h2 id="feel-title">Find your flow</h2>
+      <p>A relaxing game made for playing on your phone.</p>
+      <p>Take on levels to solve, with room to build freely and try your own ideas.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="/triquinete-logo.png" width="64" height="64" alt="" loading="lazy">
+        <span>TRIQUINETE</span>
+      </div>
+
+      <div class="footer-meta">
+        Independent game &amp; app developer<br>
+        Android / Windows<br>
+        © <span id="year">2026</span> Triquinete
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
