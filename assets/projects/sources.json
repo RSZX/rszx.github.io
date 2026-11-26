@@ -48,5 +48,18 @@
       "file": "roadflow-icon.webp",
       "source": "RoadFlow/assets/icon-512.png"
     }
+  },
+  "strikelab": {
+    "icon": {
+      "file": "strikelab-icon.webp",
+      "source": "StrikeLab/graphics/playstore_icon_512.png"
+    }
+  },
+  "embedscope": {
+    "icon": {
+      "file": "embedscope-icon.webp",
+      "source": "embedscope/src/embedscope/gui_motion.py:brand_mark",
+      "origin": "Exported with the same Crystal theme accent used by the desktop window icon"
+    }
   }
 }

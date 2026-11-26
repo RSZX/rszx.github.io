@@ -798,6 +798,15 @@
     /* Consistent status label alignment across project pages and cards. */
     .pill { align-items: center; line-height: 1.2; }
     .pill::before { flex: 0 0 6px; align-self: center; }
+
+    .product-icon {
+      display: block;
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      margin-bottom: 24px;
+      border-radius: 22px;
+    }
   </style>
 </head>
 
@@ -822,6 +831,8 @@
 
   <main class="shell">
     <div class="eyebrow">Android app / Bowling</div>
+
+    <img class="product-icon" src="/assets/projects/strikelab-icon.webp" width="512" height="512" alt="StrikeLab app icon" decoding="async">
 
     <h1>
       StrikeLab

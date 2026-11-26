@@ -339,6 +339,15 @@
     /* Consistent status label alignment across project pages and cards. */
     .pill { align-items: center; line-height: 1.2; }
     .pill::before { flex: 0 0 6px; align-self: center; }
+
+    .product-icon {
+      display: block;
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      margin-bottom: 24px;
+      border-radius: 22px;
+    }
   </style>
 </head>
 <body>
@@ -361,6 +370,8 @@
   <main class="shell">
     <section aria-labelledby="product-title">
       <div class="eyebrow">Embedded Linux diagnostics</div>
+    <img class="product-icon" src="/assets/projects/embedscope-icon.webp" width="512" height="512" alt="embedscope app icon" decoding="async">
+
       <div class="title-row">
         <h1 id="product-title">embedscope</h1>
         <span class="pill pill-dev">In development</span>
