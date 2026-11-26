@@ -1,0 +1,36 @@
+{
+  "raildrop": {
+    "source": "https://play.google.com/store/apps/details?id=com.triquinete.raildrop",
+    "origin": "Public Google Play listing screenshots",
+    "files": [
+      "raildrop-1.webp",
+      "raildrop-2.webp",
+      "raildrop-3.webp"
+    ]
+  },
+  "opengrounds": {
+    "source": "OpenGrounds/PlayStoreMedia/",
+    "origin": "Local store media: Excavator_1.jpg, Dozer_1.jpg, Paver_1.jpg",
+    "files": [
+      "opengrounds-1.webp",
+      "opengrounds-2.webp",
+      "opengrounds-3.webp"
+    ]
+  },
+  "tracedrive": {
+    "source": "TraceDrive/store/",
+    "origin": "Local store media: screenshot1.jpg, screenshot2.jpg, screenshot3.jpg",
+    "files": [
+      "tracedrive-1.webp",
+      "tracedrive-2.webp",
+      "tracedrive-3.webp"
+    ]
+  },
+  "roadflow": {
+    "source": "RoadFlow/index.html",
+    "origin": "Captured from the actual local browser game in English",
+    "files": [
+      "roadflow-1.webp"
+    ]
+  }
+}

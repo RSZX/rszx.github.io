@@ -946,6 +946,20 @@
         animation: none !important;
       }
     }
+
+    .project-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 42%;
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .has-preview h2 { margin-top: 26px; }
   </style>
 </head>
 
@@ -1017,11 +1031,13 @@
       </div>
 
       <div class="projects">
-        <article class="project">
+        <article class="project has-preview">
           <div class="project-top">
             <div class="project-number">01 / RAILDROP</div>
             <span class="pill pill-live">Out now</span>
           </div>
+
+          <img class="project-photo" src="/assets/projects/raildrop-1.webp" width="720" height="1280" alt="RailDrop gameplay with a ball above a miniature train track." loading="lazy" decoding="async">
 
           <h2><a class="card-link" href="/raildrop/">RailDrop</a></h2>
 
@@ -1047,11 +1063,13 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project has-preview">
           <div class="project-top">
             <div class="project-number">02 / OPENGROUNDS</div>
             <span class="pill pill-beta">Free testing</span>
           </div>
+
+          <img class="project-photo" src="/assets/projects/opengrounds-1.webp" width="1280" height="673" alt="An excavator working beside a construction site in OpenGrounds." loading="lazy" decoding="async">
 
           <h2><a class="card-link" href="/opengrounds/">OpenGrounds</a></h2>
 
@@ -1072,11 +1090,13 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project has-preview">
           <div class="project-top">
             <div class="project-number">03 / TRACEDRIVE</div>
             <span class="pill pill-dev">In development</span>
           </div>
+
+          <img class="project-photo" src="/assets/projects/tracedrive-1.webp" width="1280" height="720" alt="A planned racing line around the Saltmere Docks circuit in TraceDrive." loading="lazy" decoding="async">
 
           <h2><a class="card-link" href="/tracedrive/">TraceDrive</a></h2>
 
@@ -1096,11 +1116,13 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project has-preview">
           <div class="project-top">
             <div class="project-number">04 / ROADFLOW</div>
             <span class="pill pill-dev">Coming soon</span>
           </div>
+
+          <img class="project-photo" src="/assets/projects/roadflow-1.webp" width="1280" height="720" alt="RoadFlow game menu over a town with roads, a roundabout and traffic." loading="lazy" decoding="async">
 
           <h2><a class="card-link" href="/roadflow/">RoadFlow</a></h2>
 
