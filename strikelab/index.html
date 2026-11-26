@@ -793,6 +793,10 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; }
     }
+
+    /* Consistent status label alignment across project pages and cards. */
+    .pill { align-items: center; line-height: 1.2; }
+    .pill::before { flex: 0 0 6px; align-self: center; }
   </style>
 </head>
 

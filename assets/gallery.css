@@ -1,0 +1,38 @@
+/* Shared, dependency-free screenshot viewer for game pages. */
+.media-viewer {
+  width: min(calc(100% - 24px), 1180px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 16px;
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  color: var(--text);
+  background: #101418;
+  box-shadow: 0 24px 80px #0009;
+}
+.media-viewer::backdrop { background: rgba(0, 0, 0, .88); }
+.media-toolbar, .media-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.media-count { color: var(--text-soft); font-size: .875rem; }
+.media-viewer button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--text);
+  background: #1b2229;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.media-viewer button:hover { border-color: var(--accent); }
+.media-viewer button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.media-figure { margin: 16px 0; }
+.media-image { display: block; width: 100%; height: min(68dvh, 780px); object-fit: contain; }
+.media-caption { margin-top: 12px; color: var(--text-soft); font-size: .875rem; line-height: 1.5; }
+.media-controls button[hidden] { display: none; }
+@media (max-width: 560px) {
+  .media-viewer { padding: 12px; }
+  .media-image { height: 58dvh; }
+}

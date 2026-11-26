@@ -6,7 +6,11 @@
       "raildrop-1.webp",
       "raildrop-2.webp",
       "raildrop-3.webp"
-    ]
+    ],
+    "icon": {
+      "file": "raildrop-icon.webp",
+      "source": "https://play.google.com/store/apps/details?id=com.triquinete.raildrop"
+    }
   },
   "opengrounds": {
     "source": "OpenGrounds/PlayStoreMedia/",
@@ -15,7 +19,11 @@
       "opengrounds-1.webp",
       "opengrounds-2.webp",
       "opengrounds-3.webp"
-    ]
+    ],
+    "icon": {
+      "file": "opengrounds-icon.webp",
+      "source": "OpenGrounds/assets/new_icon.png"
+    }
   },
   "tracedrive": {
     "source": "TraceDrive/store/",
@@ -24,13 +32,21 @@
       "tracedrive-1.webp",
       "tracedrive-2.webp",
       "tracedrive-3.webp"
-    ]
+    ],
+    "icon": {
+      "file": "tracedrive-icon.webp",
+      "source": "TraceDrive/store/icon-512x512.png"
+    }
   },
   "roadflow": {
     "source": "RoadFlow/index.html",
     "origin": "Captured from the actual local browser game in English",
     "files": [
       "roadflow-1.webp"
-    ]
+    ],
+    "icon": {
+      "file": "roadflow-icon.webp",
+      "source": "RoadFlow/assets/icon-512.png"
+    }
   }
 }

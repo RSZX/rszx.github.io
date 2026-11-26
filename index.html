@@ -947,19 +947,20 @@
       }
     }
 
-    .project-photo {
+    .project-icon {
       display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      object-position: center 42%;
-      margin-top: 24px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      margin-top: 28px;
+      border-radius: 22px;
       background: var(--bg);
     }
-    .has-preview h2 { margin-top: 26px; }
+    .has-icon h2 { margin-top: 26px; }
+
+    /* Consistent status label alignment across project pages and cards. */
+    .pill { align-items: center; line-height: 1.2; }
+    .pill::before { flex: 0 0 6px; align-self: center; }
   </style>
 </head>
 
@@ -1031,13 +1032,13 @@
       </div>
 
       <div class="projects">
-        <article class="project has-preview">
+        <article class="project has-icon">
           <div class="project-top">
             <div class="project-number">01 / RAILDROP</div>
             <span class="pill pill-live">Out now</span>
           </div>
 
-          <img class="project-photo" src="/assets/projects/raildrop-1.webp" width="720" height="1280" alt="RailDrop gameplay with a ball above a miniature train track." loading="lazy" decoding="async">
+          <img class="project-icon" src="/assets/projects/raildrop-icon.webp" width="512" height="512" alt="RailDrop app icon" loading="lazy" decoding="async">
 
           <h2><a class="card-link" href="/raildrop/">RailDrop</a></h2>
 
@@ -1063,13 +1064,13 @@
           </div>
         </article>
 
-        <article class="project has-preview">
+        <article class="project has-icon">
           <div class="project-top">
             <div class="project-number">02 / OPENGROUNDS</div>
             <span class="pill pill-beta">Free testing</span>
           </div>
 
-          <img class="project-photo" src="/assets/projects/opengrounds-1.webp" width="1280" height="673" alt="An excavator working beside a construction site in OpenGrounds." loading="lazy" decoding="async">
+          <img class="project-icon" src="/assets/projects/opengrounds-icon.webp" width="512" height="512" alt="OpenGrounds app icon" loading="lazy" decoding="async">
 
           <h2><a class="card-link" href="/opengrounds/">OpenGrounds</a></h2>
 
@@ -1086,17 +1087,17 @@
 
           <div class="card-actions">
             <a class="btn" href="/opengrounds/#testers">Become a tester <span aria-hidden="true">→</span></a>
-            <span class="card-note">5 spots · free</span>
+            <span class="card-note">1 spot left · free</span>
           </div>
         </article>
 
-        <article class="project has-preview">
+        <article class="project has-icon">
           <div class="project-top">
             <div class="project-number">03 / TRACEDRIVE</div>
             <span class="pill pill-dev">In development</span>
           </div>
 
-          <img class="project-photo" src="/assets/projects/tracedrive-1.webp" width="1280" height="720" alt="A planned racing line around the Saltmere Docks circuit in TraceDrive." loading="lazy" decoding="async">
+          <img class="project-icon" src="/assets/projects/tracedrive-icon.webp" width="512" height="512" alt="TraceDrive app icon" loading="lazy" decoding="async">
 
           <h2><a class="card-link" href="/tracedrive/">TraceDrive</a></h2>
 
@@ -1116,13 +1117,13 @@
           </div>
         </article>
 
-        <article class="project has-preview">
+        <article class="project has-icon">
           <div class="project-top">
             <div class="project-number">04 / ROADFLOW</div>
             <span class="pill pill-dev">In development</span>
           </div>
 
-          <img class="project-photo" src="/assets/projects/roadflow-1.webp" width="1280" height="720" alt="RoadFlow game menu over a town with roads, a roundabout and traffic." loading="lazy" decoding="async">
+          <img class="project-icon" src="/assets/projects/roadflow-icon.webp" width="512" height="512" alt="RoadFlow app icon" loading="lazy" decoding="async">
 
           <h2><a class="card-link" href="/roadflow/">RoadFlow</a></h2>
 
@@ -1238,7 +1239,7 @@
         <article class="lane lane-beta">
           <div class="project-top">
             <span class="lane-step">02 / Play it early</span>
-            <span class="pill pill-beta">5 spots</span>
+            <span class="pill pill-beta">1 spot left</span>
           </div>
 
           <h3><a class="lane-link" href="/opengrounds/">OpenGrounds <span aria-hidden="true">↗</span></a></h3>
@@ -1258,24 +1259,23 @@
 
         <article class="lane">
           <div class="project-top">
-            <span class="lane-step">03 / On the way</span>
-            <span class="pill pill-dev">In development</span>
+            <span class="lane-step">03 / Development</span>
           </div>
 
-          <h3>In development</h3>
+          <h3>Projects in progress</h3>
 
           <ul class="upcoming">
             <li>
-              <a class="lane-link" href="/tracedrive/"><strong>TraceDrive</strong> <span aria-hidden="true">↗</span></a>
-              <span>Android · Windows</span>
+              <a class="lane-link" href="/tracedrive/"><strong>TraceDrive</strong></a>
+              <span>In development</span>
             </li>
             <li>
               <a class="lane-link" href="/roadflow/"><strong>RoadFlow</strong></a>
               <span>In development</span>
             </li>
             <li>
-              <a class="lane-link" href="/strikelab/"><strong>StrikeLab</strong> <span aria-hidden="true">↗</span></a>
-              <span>Android</span>
+              <a class="lane-link" href="/strikelab/"><strong>StrikeLab</strong></a>
+              <span>In development</span>
             </li>
             <li>
               <a class="lane-link" href="/embedscope/"><strong>embedscope</strong></a>
@@ -1284,8 +1284,7 @@
           </ul>
 
           <p class="lane-foot">
-            Still being built. Download links will appear right here as
-            soon as each one launches.
+            These projects are being built. Visit a project page for details.
           </p>
         </article>
       </div>
