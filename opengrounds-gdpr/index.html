@@ -10,205 +10,8 @@
   <meta name="description" content="OpenGrounds privacy policy. Learn how Triquinete handles game data, purchases and privacy.">
   <title>OpenGrounds - Privacy Policy | Triquinete</title>
 
+  <link rel="stylesheet" href="/assets/styles/project-base.css">
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #090b0d;
-      --surface: #101418;
-      --text: #f3f6f8;
-      --text-soft: #a4adb5;
-      --text-faint: #707a83;
-      --line: rgba(255,255,255,.10);
-      --line-strong: rgba(255,255,255,.17);
-      --accent: #ff6a1a;
-      --accent-bright: #ff8b45;
-      --accent-soft: rgba(255,106,26,.10);
-      --max-width: 1180px;
-      --article-width: 780px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(
-          circle at 85% 5%,
-          rgba(255,106,26,.075),
-          transparent 32rem
-        ),
-        linear-gradient(180deg,#0b0e11,#07090b);
-      font-family:
-        Inter, "SF Pro Text", -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.7;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .22;
-      background-image:
-        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-      background-size: 48px 48px;
-      mask-image: linear-gradient(to bottom,black,transparent 75%);
-    }
-
-    a {
-      color: var(--accent-bright);
-      text-decoration: none;
-      text-underline-offset: 4px;
-    }
-
-    a:hover { text-decoration: underline; }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 5px;
-      border-radius: 2px;
-    }
-
-    .shell {
-      width: min(calc(100% - 40px),var(--max-width));
-      margin: 0 auto;
-    }
-
-    header {
-      position: relative;
-      transform: translateZ(0);
-      z-index: 2;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      min-height: 90px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: .95rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .brand:hover { text-decoration: none; }
-
-    .brand-logo {
-      display: block;
-      flex: 0 0 40px;
-      width: 40px;
-      height: 36px;
-      overflow: hidden;
-    }
-
-    .brand-logo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      /* Frame the symbol inside the source image's transparent margins. */
-      transform: scale(1.9);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-label, .mono {
-      font-family: "SFMono-Regular",Consolas,monospace;
-      font-size: .73rem;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-
-    .nav-label { color: var(--text-faint); }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--text-soft);
-      font-size: .85rem;
-      font-weight: 600;
-      transition: color .2s;
-    }
-
-    .back-link:hover {
-      color: var(--accent-bright);
-      text-decoration: none;
-    }
-
-    main {
-      position: relative;
-      padding-top: 72px;
-      padding-bottom: 110px;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      color: var(--accent-bright);
-      font-family: "SFMono-Regular",Consolas,monospace;
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 34px;
-      height: 2px;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(255,106,26,.45);
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 920px;
-      font-size: clamp(3rem,7vw,6.4rem);
-      line-height: .98;
-      letter-spacing: -.065em;
-      font-weight: 850;
-    }
-
-    h1 span {
-      display: block;
-      margin-top: 8px;
-      color: var(--text-soft);
-      font-weight: 500;
-    }
-
-    .hero-intro {
-      max-width: 720px;
-      margin: 32px 0 0;
-      color: var(--text-soft);
-      font-size: 1.08rem;
-      line-height: 1.8;
-    }
-
-    .hero-intro strong { color: var(--text); }
 
     .metadata {
       display: flex;
@@ -511,7 +314,25 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+
   </style>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="canonical" href="https://rszx.github.io/opengrounds-gdpr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Triquinete">
+  <meta property="og:title" content="OpenGrounds - Privacy Policy | Triquinete">
+  <meta property="og:description" content="OpenGrounds privacy policy. Learn how Triquinete handles game data, purchases and privacy.">
+  <meta property="og:url" content="https://rszx.github.io/opengrounds-gdpr/">
+  <meta property="og:image" content="https://rszx.github.io/assets/social/triquinete.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Triquinete logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OpenGrounds - Privacy Policy | Triquinete">
+  <meta name="twitter:description" content="OpenGrounds privacy policy. Learn how Triquinete handles game data, purchases and privacy.">
+  <meta name="twitter:image" content="https://rszx.github.io/assets/social/triquinete.png">
+  <meta name="twitter:image:alt" content="Triquinete logo">
 </head>
 
 <body>
@@ -524,12 +345,12 @@
         <span>Triquinete</span>
       </a>
 
-      <div class="nav-right">
-        <span class="nav-label">Legal / Privacy</span>
-        <a href="/" class="back-link">
-          <span aria-hidden="true">←</span> Home
-        </a>
-      </div>
+      <nav class="site-links" aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/#games">Games</a>
+          <a href="/#apps">Apps</a>
+          <a href="/#contact">Contact</a>
+        </nav>
     </div>
   </header>
 
@@ -772,6 +593,10 @@
         Independent game &amp; app developer<br>
         Android / Windows<br>
         © <span id="year">2026</span> Triquinete
+        <div class="footer-links">
+          <a href="mailto:triquinete@gmail.com">Contact</a>
+          <a href="https://www.instagram.com/Triquinete/" target="_blank" rel="noopener noreferrer">Instagram @Triquinete</a>
+        </div>
       </div>
     </div>
   </footer>
