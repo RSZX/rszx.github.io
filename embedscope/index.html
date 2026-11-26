@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <link rel="icon" type="image/svg+xml" href="/triquinete-favicon.svg">
+  <link rel="apple-touch-icon" href="/triquinete-header-logo.png">
+  <meta name="description" content="embedscope is a read-only diagnostic tool for embedded Linux support teams. Collect system facts, run health checks and compare reports. Coming soon.">
+  <title>embedscope | Triquinete</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b0d;
+      --surface: #101418;
+      --text: #f3f6f8;
+      --text-soft: #a4adb5;
+      --text-faint: #707a83;
+      --line: rgba(255,255,255,.10);
+      --line-strong: rgba(255,255,255,.17);
+      --accent: #ff6a1a;
+      --accent-bright: #ff8b45;
+      --accent-soft: rgba(255,106,26,.10);
+      --max-width: 1180px;
+      --article-width: 780px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(
+          circle at 85% 5%,
+          rgba(255,106,26,.075),
+          transparent 32rem
+        ),
+        linear-gradient(180deg,#0b0e11,#07090b);
+      font-family:
+        Inter, "SF Pro Text", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom,black,transparent 75%);
+    }
+
+    a {
+      color: var(--accent-bright);
+      text-decoration: none;
+      text-underline-offset: 4px;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 2px;
+    }
+
+    .shell {
+      width: min(calc(100% - 40px),var(--max-width));
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-logo {
+      display: block;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 36px;
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Frame the symbol inside the source image's transparent margins. */
+      transform: scale(1.9);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-label, .mono {
+      font-family: "SFMono-Regular",Consolas,monospace;
+      font-size: .73rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .nav-label { color: var(--text-faint); }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-soft);
+      font-size: .85rem;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .back-link:hover {
+      color: var(--accent-bright);
+      text-decoration: none;
+    }
+
+    main {
+      position: relative;
+      padding-top: 72px;
+      padding-bottom: 110px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      color: var(--accent-bright);
+      font-family: "SFMono-Regular",Consolas,monospace;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(255,106,26,.45);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 920px;
+      font-size: clamp(3rem,7vw,6.4rem);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 850;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 8px;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .hero-intro {
+      max-width: 720px;
+      margin: 32px 0 0;
+      color: var(--text-soft);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .hero-intro strong { color: var(--text); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 42px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer-logo {
+      display: block;
+      flex: 0 0 64px;
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: clamp(1.8rem,4vw,3.3rem);
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: -.055em;
+    }
+
+    .footer-meta {
+      color: var(--text-faint);
+      font-family: "SFMono-Regular",Consolas,monospace;
+      font-size: .68rem;
+      line-height: 1.9;
+      text-align: right;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+    .pill { display: inline-flex; padding: 6px 12px; border: 1px solid rgba(255,106,26,.38); border-radius: 999px; color: var(--accent-bright); background: var(--accent-soft); font-family: "SFMono-Regular",Consolas,monospace; font-size: .875rem; font-weight: 700; white-space: nowrap; }
+    .back-link { min-height: 44px; font-size: 1rem; }
+    .footer-meta { font-size: .875rem; }
+    .nav-label { font-size: .875rem; }
+    @media (max-width: 560px) {
+      .shell { width: min(calc(100% - 28px),var(--max-width)); }
+      .nav { min-height: 72px; gap: 12px; }
+      .nav-label { display: none; }
+      main { padding-top: 49px; padding-bottom: 70px; }
+      h1 { font-size: clamp(2.65rem,12vw,4.3rem); }
+      .title-row { gap: 16px; }
+      .hero-intro { font-size: 1rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
+      .footer-meta { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    /* Product content extends the existing project-page styles. */
+    .eyebrow { font-size: .875rem; letter-spacing: .08em; }
+    .pill {
+      gap: 7px;
+      color: var(--text-soft);
+      border-color: var(--line-strong);
+      background: rgba(255,255,255,.03);
+    }
+    .pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+    }
+    .hero-intro { max-width: 800px; font-size: clamp(1.125rem,2vw,1.4rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 20px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      color: #120700;
+      background: var(--accent);
+      font-weight: 750;
+    }
+    .button:hover { background: var(--accent-bright); text-decoration: none; }
+    .button-secondary { color: var(--text); background: transparent; border-color: var(--line-strong); }
+    .button-secondary:hover { background: var(--surface); border-color: var(--accent); }
+    .product-section { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+    h2 { margin: 0 0 24px; font-size: clamp(1.5rem,3vw,2.1rem); line-height: 1.25; letter-spacing: -.035em; }
+    h3 { margin: 0 0 12px; font-size: 1.125rem; line-height: 1.4; letter-spacing: -.02em; }
+    .product-section p { margin: 0; color: var(--text-soft); font-size: 1rem; }
+    .product-section strong { color: var(--text); }
+    .workflow, .capabilities, .audiences { display: grid; gap: 18px; }
+    .workflow { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; padding: 0; list-style: none; counter-reset: workflow; }
+    .workflow li { counter-increment: workflow; border-top: 2px solid var(--accent); padding: 24px; background: var(--surface); }
+    .workflow h3::before { content: counter(workflow, decimal-leading-zero) " / "; color: var(--accent-bright); font-family: Consolas,monospace; font-size: .875rem; }
+    .capabilities { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .capability { padding: 26px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); }
+    .capability-primary { grid-column: 1 / -1; border-left: 3px solid var(--accent); }
+    .audiences { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .audiences > div { min-width: 0; }
+    .configuration { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .configuration ul { display: grid; gap: 12px; margin: 0; padding-left: 22px; color: var(--text-soft); }
+    .release { padding: 30px; border: 1px solid var(--line-strong); border-radius: 14px; background: linear-gradient(145deg,var(--accent-soft),var(--surface)); }
+    .release .pill { margin-bottom: 20px; }
+    .release p { max-width: 720px; }
+    .release .button { margin-top: 24px; }
+    .contact-address { display: block; margin-top: 16px; overflow-wrap: anywhere; }
+    @media (max-width: 760px) {
+      .workflow, .capabilities, .audiences { grid-template-columns: minmax(0,1fr); }
+      .capability-primary { grid-column: auto; }
+      .audiences { gap: 28px; }
+    }
+    @media (max-width: 560px) {
+      h1 { font-size: clamp(2.5rem,11.5vw,4.3rem); }
+      .product-section { margin-top: 44px; }
+      .workflow li, .capability, .release { padding: 20px; }
+      .brand { font-size: .875rem; letter-spacing: .12em; }
+      .footer-brand { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="Triquinete homepage">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="/triquinete-header-logo.png" width="10667" height="6000" alt="">
+        </span>
+        <span>Triquinete</span>
+      </a>
+
+      <nav class="nav-right" aria-label="Main navigation">
+        <span class="nav-label">Apps / embedscope</span>
+        <a href="/" class="back-link">Home
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section aria-labelledby="product-title">
+      <div class="eyebrow">Embedded Linux diagnostics</div>
+      <div class="title-row">
+        <h1 id="product-title">embedscope</h1>
+        <span class="pill pill-dev">Coming soon</span>
+      </div>
+      <p class="hero-intro">A read-only diagnostic tool that helps support teams turn embedded Linux device data into clear findings and reports, wherever the device is deployed.</p>
+      <div class="hero-actions">
+        <a class="button" href="mailto:triquinete@gmail.com?subject=embedscope">Contact us about embedscope</a>
+        <a class="button button-secondary" href="#how-it-works">How it works</a>
+      </div>
+    </section>
+
+    <section class="product-section" id="how-it-works" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">Connect. Analyze. Report.</h2>
+      <ol class="workflow">
+        <li>
+          <h3>Connect</h3>
+          <p>Use SSH or Telnet for remote shell access, a serial console for a direct console connection, or Mender to connect through its device management server. Local mode analyzes the machine running embedscope.</p>
+        </li>
+        <li>
+          <h3>Analyze</h3>
+          <p>Collect system facts and run rule-based health checks on resources, services, networking and logs. Findings link back to the evidence behind them.</p>
+        </li>
+        <li>
+          <h3>Report</h3>
+          <p>Review results in the terminal, or export Markdown (formatted text) and JSON (structured data) reports for support handovers and automated workflows.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="product-section" aria-labelledby="capabilities-title">
+      <h2 id="capabilities-title">Built for repeatable support work</h2>
+      <div class="capabilities">
+        <div class="capability capability-primary">
+          <h3>Read-only by design</h3>
+          <p>embedscope runs a restricted allowlist - an approved set of read-only commands. It classifies every command before running it, refuses commands that change the device, and redacts secrets such as passwords, tokens and private keys from captured output. An audit trail records the commands considered.</p>
+        </div>
+        <div class="capability">
+          <h3>Repeatable and comparable</h3>
+          <p>Each analysis is saved with a timestamp. Compare a device with a saved baseline, such as an analysis of a known-healthy unit, to see what changed in services, configuration and resource levels.</p>
+        </div>
+        <div class="capability">
+          <h3>Offline analysis</h3>
+          <p>Analyze log files and archives without a live device connection. Findings retain first and last occurrence times from their source logs where timestamps are available, so teams can place events in context.</p>
+        </div>
+        <div class="capability">
+          <h3>AI-assisted, only when requested</h3>
+          <p>Explicitly opt in to an optional language model (LLM) summary. It works only from structured facts and rule-based findings, with redaction applied. Raw device output is never sent to the model. Health checks work without AI.</p>
+        </div>
+        <div class="capability">
+          <h3>Automatable and configurable</h3>
+          <p>Use the command line and JSON reports in repeatable support workflows. Choose an analysis profile, save device connection settings and adjust health thresholds to suit the equipment you support.</p>
+        </div>
+      </div>
+      <div class="configuration">
+        <h3>Choose the scope of each analysis</h3>
+        <ul>
+          <li><strong>Analysis profiles:</strong> default provides the standard analysis; quick skips deep scans and targeted follow-up checks; full reads more logs and configuration files.</li>
+          <li><strong>Device profiles:</strong> reuse saved connection settings, including the target, port, key and gateway, without storing passwords.</li>
+          <li><strong>Configurable thresholds:</strong> adjust limits such as disk usage and available memory to match your operating requirements.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="product-section" aria-labelledby="audience-title">
+      <h2 id="audience-title">For the teams responsible for devices in the field</h2>
+      <div class="audiences">
+        <div>
+          <h3>Support engineers and field service</h3>
+          <p>Gather diagnostic evidence from remote devices, serial consoles or supplied logs, and carry a saved report into the next investigation.</p>
+        </div>
+        <div>
+          <h3>Customer-support leads</h3>
+          <p>Use consistent reports and saved baselines to give colleagues shared context when reviewing a case or handing it over.</p>
+        </div>
+        <div>
+          <h3>IT operations teams</h3>
+          <p>Review system health and changes against a known baseline, with configurable checks and structured results for existing workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-section release" id="contact" aria-labelledby="release-title">
+      <span class="pill pill-dev">Coming soon</span>
+      <h2 id="release-title">Discuss your support workflow</h2>
+      <p>embedscope is coming soon. Contact Triquinete to express interest or discuss the embedded Linux devices and diagnostic workflows your team supports.</p>
+      <a class="button" href="mailto:triquinete@gmail.com?subject=embedscope">Contact us about embedscope</a>
+      <a class="contact-address" href="mailto:triquinete@gmail.com">triquinete@gmail.com</a>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="/triquinete-logo.png" width="64" height="64" alt="" loading="lazy">
+        <span>TRIQUINETE</span>
+      </div>
+
+      <div class="footer-meta">
+        Independent game &amp; app developer<br>
+        Android / Windows<br>
+        © <span id="year">2026</span> Triquinete
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
