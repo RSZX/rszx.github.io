@@ -594,6 +594,7 @@
           <a href="#local-data">Device storage</a>
           <a href="#leaderboard">Leaderboard</a>
           <a href="#places">Real places</a>
+          <a href="#purchases">Purchases &amp; free places</a>
           <a href="#reports">Map reports</a>
           <a href="#providers">Service providers</a>
           <a href="#permissions">Permissions</a>
@@ -618,6 +619,7 @@
             <li>If you use the <strong>online leaderboard</strong>, your nickname and scores are sent to us and shown to other players.</li>
             <li>If you build a <strong>real place</strong>, your search and the chosen area are sent to map services.</li>
             <li>A <strong>map report</strong> is sent only when you choose to send it.</li>
+            <li>The <strong>full version</strong> is bought through Google Play; we never see your payment details. To count the free real places, we keep a one-way hash of an app-specific device identifier and the rough centre of the places you downloaded.</li>
           </ul>
           </div>
         </section>
@@ -659,67 +661,85 @@
           <p>RoadFlow does not read your device location. The only coordinates sent are those of the place you pick on the map.</p>
         </section>
 
+        <section id="purchases">
+          <div class="section-number">05 / PURCHASES</div>
+          <h2>Full version and free real places</h2>
+
+          <p>The full version is a one-time in-app purchase handled by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play</a>. Google processes the payment under its own terms; we do not receive your card or bank details, your name or your email address. The app asks Google Play whether this Google account owns the full version and keeps the answer on your device, so the game also works offline.</p>
+
+          <p>The free version includes three real places. So that reinstalling the app does not reset that count, when you download a real place on the free version the app sends to our server:</p>
+
+          <ul>
+            <li>an identifier for this installation. In the Android app it is derived from the Android ID that Android gives RoadFlow alone (it is the same after a reinstall on the same phone, and other apps cannot link it to theirs); the app sends only a one-way hash of it, and our database stores a further one-way hash. In the browser version it is the random identifier described above;</li>
+            <li>the centre of each real place you downloaded, rounded to about 100 metres.</li>
+          </ul>
+
+          <p>This is used only to count your free places. It is not used for advertising or analytics and is not shared with anyone. Nothing is sent once you own the full version.</p>
+        </section>
+
         <section id="reports">
-          <div class="section-number">05 / OPTIONAL REPORTS</div>
+          <div class="section-number">06 / OPTIONAL REPORTS</div>
           <h2>Map and crash reports</h2>
 
           <p>If an imported map looks wrong or fails to load, you can send us a report. Nothing is sent unless you press the button. A report can contain the place name and coordinates, import settings, your note, a picture of the game map, and technical details (app or web, and the browser identification string, which can include your device model and Android version).</p>
         </section>
 
         <section id="providers">
-          <div class="section-number">06 / THIRD PARTIES</div>
+          <div class="section-number">07 / THIRD PARTIES</div>
           <h2>Who processes the data</h2>
 
-          <p>Leaderboard and report requests go through <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a> and are stored with <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>, which act as our service providers. They may process technical data such as your IP address to run and protect the service. All connections are encrypted (HTTPS).</p>
+          <p>Leaderboard, free places and report requests go through <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a> and are stored with <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>, which act as our service providers. They may process technical data such as your IP address to run and protect the service. All connections are encrypted (HTTPS).</p>
 
           <p>We do not sell personal information or use it for advertising. When you share a result or a picture yourself, the app you choose handles it under its own policy.</p>
         </section>
 
         <section id="permissions">
-          <div class="section-number">07 / ANDROID</div>
+          <div class="section-number">08 / ANDROID</div>
           <h2>App permissions</h2>
 
           <ul>
             <li><strong>Internet:</strong> leaderboard, real places and reports. The rest of the game works offline.</li>
             <li><strong>Foreground service:</strong> lets a map download finish while the app is in the background.</li>
             <li><strong>Notifications</strong> (optional): shows download progress and tells you when the map is ready.</li>
+            <li><strong>Google Play billing:</strong> lets you buy the full version and restores it on your other devices.</li>
           </ul>
         </section>
 
         <section id="children">
-          <div class="section-number">08 / AGE &amp; PRIVACY</div>
+          <div class="section-number">09 / AGE &amp; PRIVACY</div>
           <h2>Children</h2>
 
           <p>RoadFlow is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
         </section>
 
         <section id="retention">
-          <div class="section-number">09 / DATA CONTROL</div>
+          <div class="section-number">10 / DATA CONTROL</div>
           <h2>Data retention and deletion</h2>
 
           <ul>
             <li>To delete local game data, uninstall RoadFlow or clear its data in Android settings.</li>
             <li>Leaderboard entries and reports are kept while the features are running, unless you ask us to delete them.</li>
+            <li>The free real places record is kept while the game is offered, so that the count survives reinstalling. Ask us and we delete it.</li>
             <li>To have them deleted, email <a href="mailto:triquinete@gmail.com">triquinete@gmail.com</a> with your nickname and the levels or days you played, or the place you reported.</li>
           </ul>
         </section>
 
         <section id="rights">
-          <div class="section-number">10 / USER RIGHTS</div>
+          <div class="section-number">11 / USER RIGHTS</div>
           <h2>Your rights</h2>
 
           <p>We process this data to provide the features you choose to use. Depending on where you live, you may have the right to access, correct, delete or object to the processing of your personal data, and to complain to your data protection authority (in Spain, the Agencia Española de Protección de Datos, <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>).</p>
         </section>
 
         <section id="changes">
-          <div class="section-number">11 / UPDATES</div>
+          <div class="section-number">12 / UPDATES</div>
           <h2>Changes to this policy</h2>
 
           <p>We may update this policy, for example when the app changes. The date at the top shows the latest version.</p>
         </section>
 
         <section id="contact">
-          <div class="section-number">12 / CONTACT</div>
+          <div class="section-number">13 / CONTACT</div>
           <h2>Contact</h2>
 
           <div class="contact-card">
